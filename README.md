@@ -43,16 +43,15 @@ GAHPPN 包含四个关键组件（此处不做公式推导，详见论文）：
 
 ## 📂 仓库结构 | Repository Structure
 
-```
+```text
 GAHPPN/
-├── main.py              # GAHPPN main implementation (model, train, fast_adapt)
-├── model.py             # Feature_extractor (with stiefel_linear layer)
-├── data.py              # Dataset loading and Meta_Dataset (train / validation)
-└── README.md
+├── Dataset/             # 数据集目录 / Dataset directory
+├── main.py              # GAHPPN 核心实现（模型、训练与快速适应）/ GAHPPN main implementation (model, train, fast_adapt)
+├── model.py             # 特征提取器 / Feature_extractor
+├── data.py              # 数据加载与 Meta_Dataset（train / validation）/ Dataset loading and Meta_Dataset (train / validation)
+├── path.py              # 路径与运行配置 / Path and runtime configuration
+└── README.md            # 项目说明文档 / Project documentation
 ```
-
-> 注意：`data.py` 需提供 `Meta_Dataset(mode=...)`，返回 (signal, label) 对；`model.py` 需提供 `Feature_extractor(in_channel, out_dim)`，其中包含名为 `stiefel_linear` 的受约束线性层（代码按名称匹配该层做黎曼更新）。  
-> Note: `data.py` should provide `Meta_Dataset(mode=...)` returning (signal, label) pairs; `model.py` should provide `Feature_extractor(in_channel, out_dim)` containing a constrained linear layer named `stiefel_linear` (the code matches this layer name for Riemannian updates).
 
 ---
 
